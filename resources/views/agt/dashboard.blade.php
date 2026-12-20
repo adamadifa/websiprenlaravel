@@ -297,12 +297,33 @@
                             </span>
                         </div>
 
-                        <div class="p-3.5 rounded-2xl bg-black/40 border border-white/5 flex items-center justify-between">
+                        @php
+                            $latestKonfirmasi = $pendaftaranAgt->konfirmasiPembayaran->sortByDesc('id')->first();
+                            $buktiPath = $latestKonfirmasi->bukti_pembayaran ?? $pendaftaranAgt->bukti_pembayaran;
+                            $statusBayar = strtolower($latestKonfirmasi->status ?? '');
+                        @endphp
+
+                        <div class="p-3.5 rounded-2xl bg-black/40 border border-white/5 flex items-center justify-between gap-2">
                             <span class="text-stone-300">Bukti Pembayaran:</span>
-                            @if($pendaftaranAgt->bukti_pembayaran)
-                                <a href="{{ asset('storage/' . $pendaftaranAgt->bukti_pembayaran) }}" target="_blank" class="text-amber-400 hover:underline flex items-center gap-1 font-semibold">
-                                    <i class="ti ti-file-text"></i> Lihat Berkas
-                                </a>
+                            @if($buktiPath)
+                                <div class="flex items-center gap-2">
+                                    @if($statusBayar === 'pending')
+                                        <span class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold text-[10px]">
+                                            Menunggu Verifikasi
+                                        </span>
+                                    @elseif(in_array($statusBayar, ['verified', 'disetujui', 'approved', 'terverifikasi', 'lunas']))
+                                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold text-[10px]">
+                                            Terverifikasi
+                                        </span>
+                                    @elseif(in_array($statusBayar, ['rejected', 'ditolak']))
+                                        <span class="px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 font-bold text-[10px]">
+                                            Ditolak
+                                        </span>
+                                    @endif
+                                    <a href="{{ asset('storage/' . $buktiPath) }}" target="_blank" class="text-amber-400 hover:underline flex items-center gap-1 font-semibold">
+                                        <i class="ti ti-file-text"></i> Lihat Berkas
+                                    </a>
+                                </div>
                             @else
                                 <span class="text-amber-300/70 italic text-[11px]">Belum diunggah</span>
                             @endif

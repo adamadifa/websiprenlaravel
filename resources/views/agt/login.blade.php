@@ -119,7 +119,7 @@
                     Login AGT 2026
                 </h2>
                 <p class="text-xs text-stone-400 leading-relaxed">
-                    Masuk menggunakan Nomor Registrasi (contoh: <span class="text-amber-300 font-mono">GT260001</span>), Email, atau Nomor WhatsApp yang telah didaftarkan.
+                    Masuk menggunakan Nomor Registrasi (contoh: <span class="text-amber-300 font-mono">GT260001</span>) yang telah didaftarkan.
                 </p>
             </div>
 
@@ -149,10 +149,10 @@
             <form action="{{ route('agt.login.direct.post') }}" method="POST" class="space-y-4">
                 @csrf
 
-                <!-- Username / No Registrasi / No HP -->
+                <!-- Nomor Registrasi -->
                 <div class="space-y-1.5">
                     <label class="font-semibold text-stone-200 text-xs flex items-center justify-between">
-                        <span>Nomor Registrasi / Email / No WhatsApp <span class="text-rose-500">*</span></span>
+                        <span>Nomor Registrasi <span class="text-rose-500">*</span></span>
                     </label>
                     <div class="relative">
                         <input type="text" 
@@ -160,7 +160,7 @@
                                value="{{ old('username') }}" 
                                required 
                                autofocus
-                               placeholder="Contoh: GT260001 atau 081234567890" 
+                               placeholder="Contoh: GT260001" 
                                class="w-full py-2.5 pl-9 pr-3.5 rounded-xl bg-[#1a0206]/80 border border-amber-500/20 text-white placeholder-stone-500 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 outline-none transition text-xs">
                         <i class="ti ti-user absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
                     </div>

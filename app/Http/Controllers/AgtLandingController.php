@@ -234,52 +234,28 @@ class AgtLandingController extends Controller
     }
 
     /**
-     * Proses Login Peserta AGT
+     * Proses Login Peserta AGT (Hanya menggunakan Nomor Registrasi)
      */
     public function authLogin(Request $request)
     {
-        $credentials = $request->validate([
+        $request->validate([
             'username' => 'required|string',
             'password' => 'required|string',
         ], [
-            'username.required' => 'Nomor registrasi, email, atau no WhatsApp wajib diisi.',
+            'username.required' => 'Nomor registrasi wajib diisi.',
             'password.required' => 'Password wajib diisi.'
         ]);
 
-        $input = $request->username;
-        $fieldType = 'username';
+        $nomorRegister = trim($request->username);
 
-        if (filter_var($input, FILTER_VALIDATE_EMAIL)) {
-            $fieldType = 'email';
-        }
-
-        // Cek login via username / email
-        if (\Illuminate\Support\Facades\Auth::attempt([$fieldType => $input, 'password' => $request->password], $request->filled('remember'))) {
+        if (\Illuminate\Support\Facades\Auth::attempt(['username' => $nomorRegister, 'password' => $request->password], $request->filled('remember'))) {
             $request->session()->regenerate();
             return redirect()->intended(route('dashboard'))
                 ->with('success', 'Selamat datang kembali di Portal Al Amin Got Talent!');
         }
 
-        // Cek jika user login menggunakan No HP yang terdaftar di pendaftaran AGT
-        $pendaftaran = \App\Models\PendaftaranGotTalent::where('no_hp', $input)
-            ->orWhere('nomor_register', $input)
-            ->first();
-
-        if ($pendaftaran) {
-            $user = \App\Models\User::where('username', $pendaftaran->nomor_register)
-                ->orWhere('email', $pendaftaran->email)
-                ->first();
-
-            if ($user && \Illuminate\Support\Facades\Hash::check($request->password, $user->password)) {
-                \Illuminate\Support\Facades\Auth::login($user, $request->filled('remember'));
-                $request->session()->regenerate();
-                return redirect()->intended(route('dashboard'))
-                    ->with('success', 'Selamat datang kembali di Portal Al Amin Got Talent!');
-            }
-        }
-
         return back()->withInput()->withErrors([
-            'username' => 'Nomor registrasi/email/No WhatsApp atau password salah.',
+            'username' => 'Nomor registrasi atau password salah.',
         ]);
     }
 

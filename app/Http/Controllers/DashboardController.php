@@ -19,7 +19,7 @@ class DashboardController extends Controller
         
 
         // Cek apakah user adalah peserta Got Talent (AGT)
-        $pendaftaranAgt = \App\Models\PendaftaranGotTalent::with(['jenjangPendidikan', 'perlombaan'])
+        $pendaftaranAgt = \App\Models\PendaftaranGotTalent::with(['jenjangPendidikan', 'perlombaan', 'konfirmasiPembayaran'])
             ->where('nomor_register', $user->username)
             ->orWhere('email', $user->email)
             ->first();
