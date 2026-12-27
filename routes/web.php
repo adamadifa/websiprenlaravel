@@ -59,6 +59,13 @@ Route::domain('spmb.' . env('APP_DOMAIN', 'localhost'))->group(function () {
 | Subdomain & Unit Landing Page Routes
 |--------------------------------------------------------------------------
 */
+// Custom Domain MA (mapersissindangkasih.sch.id & www)
+foreach (['mapersissindangkasih.sch.id', 'www.mapersissindangkasih.sch.id'] as $maDomain) {
+    Route::domain($maDomain)->group(function () {
+        Route::get('/', [UnitLandingController::class, 'ma']);
+    });
+}
+
 // Support for Subdomains (e.g. tk.domain.com, sdit.domain.com)
 Route::domain('{unit_slug}.' . env('APP_DOMAIN', 'localhost'))->group(function () {
     Route::get('/', [UnitLandingController::class, 'show'])->name('unit.subdomain');

@@ -68,6 +68,14 @@ class UnitLandingController extends Controller
     }
 
     /**
+     * Landing Page MA Persis Sindangkasih / MA Al-Amin
+     */
+    public function ma(Request $request)
+    {
+        return $this->renderUnitLanding('ma', $request);
+    }
+
+    /**
      * Generic Landing Page for specific unit slug
      */
     public function show(Request $request, $slug)
